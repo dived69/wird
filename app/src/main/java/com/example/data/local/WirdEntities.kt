@@ -61,11 +61,17 @@ data class UserStatsEntity(
     val totalPagesRead: Int = 1240,
     val totalWirdsFinished: Int = 158,
     val khatmahsFinished: Int = 3,
+    val completedSurahsCount: Int = 3,
     val currentSurahName: String = "سورة البقرة",
     val currentSurahNumber: Int = 2,
     val currentAyahNumber: Int = 142,
     val currentPageNumber: Int = 2,
     val preferredNarration: String = "حفص",
     val isDarkMode: Boolean = false,
-    val fontSizeSp: Int = 26
+    val readingTheme: String = "PAPER", // "LIGHT", "PAPER", "NIGHT"
+    val dailyReminderEnabled: Boolean = true,
+    val reminderHour: Int = 17,
+    val reminderMinute: Int = 30,
+    val fontSizeSp: Int = 26,
+    val quranFontType: String = "UTHMANIC_HAFS"
 )

@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
         BookmarkEntity::class,
         UserStatsEntity::class
     ],
-    version = 1,
+    version = 3,
     exportSchema = false
 )
 abstract class WirdDatabase : RoomDatabase() {
@@ -38,7 +38,7 @@ abstract class WirdDatabase : RoomDatabase() {
                     "wird_database.db"
                 )
                     .addCallback(DatabaseCallback())
-                    .fallbackToDestructiveMigration(false)
+                    .fallbackToDestructiveMigration(true)
                     .build()
                 INSTANCE = instance
                 instance
@@ -87,13 +87,19 @@ abstract class WirdDatabase : RoomDatabase() {
                 totalPagesRead = 1240,
                 totalWirdsFinished = 158,
                 khatmahsFinished = 3,
+                completedSurahsCount = 3,
                 currentSurahName = "سورة البقرة",
                 currentSurahNumber = 2,
                 currentAyahNumber = 142,
                 currentPageNumber = 2,
                 preferredNarration = "حفص",
                 isDarkMode = false,
-                fontSizeSp = 26
+                readingTheme = "PAPER",
+                dailyReminderEnabled = true,
+                reminderHour = 17,
+                reminderMinute = 30,
+                fontSizeSp = 26,
+                quranFontType = "UTHMANIC_HAFS"
             )
             database.userStatsDao().insertOrUpdateStats(initialStats)
 

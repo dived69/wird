@@ -15,6 +15,9 @@ interface PlanDao {
     @Query("SELECT * FROM plans WHERE isActive = 1 LIMIT 1")
     fun getActivePlan(): Flow<PlanEntity?>
 
+    @Query("SELECT * FROM plans WHERE isActive = 1 LIMIT 1")
+    suspend fun getActivePlanSync(): PlanEntity?
+
     @Query("SELECT * FROM plans WHERE id = :planId")
     suspend fun getPlanById(planId: Long): PlanEntity?
 

@@ -65,15 +65,60 @@ class WirdRepository(
         )
         userStatsDao.insertOrUpdateStats(updatedStats)
 
-        // Update active plan
-        val active = planDao.getPlanById(1)
+        // Update active plan dynamically
+        val active = planDao.getActivePlanSync()
         if (active != null) {
             val nextDaysCompleted = minOf(active.durationDays, active.daysCompleted + 1)
             val isFinished = nextDaysCompleted >= active.durationDays
+            val nextPage = minOf(604, active.currentPage + active.pagesPerDay)
             planDao.updatePlan(
                 active.copy(
                     daysCompleted = nextDaysCompleted,
-                    isCompleted = isFinished
+                    isCompleted = isFinished,
+                    currentPage = nextPage
+                )
+            )
+        }
+
+        // Record daily reading in calendar
+        val calendar = java.util.Calendar.getInstance()
+        val day = calendar.get(java.util.Calendar.DAY_OF_MONTH)
+        val month = calendar.get(java.util.Calendar.MONTH) + 1
+        val year = calendar.get(java.util.Calendar.YEAR)
+        val dayOfWeek = calendar.get(java.util.Calendar.DAY_OF_WEEK)
+        val dateString = String.format("%04d-%02d-%02d", year, month, day)
+
+        val targetPages = active?.pagesPerDay ?: 20
+        val dailyReading = DailyReadingEntity(
+            dateString = dateString,
+            dayOfMonth = day,
+            month = month,
+            year = year,
+            dayOfWeek = dayOfWeek,
+            pagesRead = pagesReadCount,
+            targetPages = targetPages,
+            status = "COMPLETED"
+        )
+        dailyReadingDao.insertOrUpdateReading(dailyReading)
+    }
+
+    suspend fun syncActivePlanPosition(surahNumber: Int, surahName: String, ayahNumber: Int, pageNumber: Int) {
+        val stats = userStatsDao.getUserStats() ?: UserStatsEntity()
+        userStatsDao.insertOrUpdateStats(
+            stats.copy(
+                currentSurahName = surahName,
+                currentSurahNumber = surahNumber,
+                currentAyahNumber = ayahNumber,
+                currentPageNumber = pageNumber
+            )
+        )
+        val active = planDao.getActivePlanSync()
+        if (active != null) {
+            planDao.updatePlan(
+                active.copy(
+                    currentSurahId = surahNumber,
+                    currentAyahNumber = ayahNumber,
+                    currentPage = pageNumber
                 )
             )
         }
@@ -91,6 +136,29 @@ class WirdRepository(
         )
     }
 
+    suspend fun updateReadingTheme(readingTheme: String) {
+        val stats = userStatsDao.getUserStats() ?: UserStatsEntity()
+        userStatsDao.insertOrUpdateStats(stats.copy(readingTheme = readingTheme))
+    }
+
+    suspend fun updateDailyReminderSettings(enabled: Boolean, hour: Int, minute: Int) {
+        val stats = userStatsDao.getUserStats() ?: UserStatsEntity()
+        userStatsDao.insertOrUpdateStats(
+            stats.copy(
+                dailyReminderEnabled = enabled,
+                reminderHour = hour,
+                reminderMinute = minute
+            )
+        )
+    }
+
+    suspend fun incrementCompletedSurahs() {
+        val stats = userStatsDao.getUserStats() ?: UserStatsEntity()
+        userStatsDao.insertOrUpdateStats(
+            stats.copy(completedSurahsCount = stats.completedSurahsCount + 1)
+        )
+    }
+
     suspend fun updateDarkMode(isDark: Boolean) {
         val stats = userStatsDao.getUserStats() ?: UserStatsEntity()
         userStatsDao.insertOrUpdateStats(stats.copy(isDarkMode = isDark))
@@ -99,6 +167,11 @@ class WirdRepository(
     suspend fun updateFontSize(fontSizeSp: Int) {
         val stats = userStatsDao.getUserStats() ?: UserStatsEntity()
         userStatsDao.insertOrUpdateStats(stats.copy(fontSizeSp = fontSizeSp))
+    }
+
+    suspend fun updateQuranFontType(fontTypeName: String) {
+        val stats = userStatsDao.getUserStats() ?: UserStatsEntity()
+        userStatsDao.insertOrUpdateStats(stats.copy(quranFontType = fontTypeName))
     }
 
     suspend fun updateNarration(narration: String) {

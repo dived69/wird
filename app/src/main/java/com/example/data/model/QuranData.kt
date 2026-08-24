@@ -226,11 +226,51 @@ object QuranData {
         Ayah(112, 4, "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ", 604, 30, "ولم يكن له مماثل ولا شبيه.", "Nor is there to Him any equivalent.'")
     )
 
+    fun getSurahForPage(page: Int): Surah {
+        val clampedPage = page.coerceIn(1, 604)
+        // Find the last surah whose startPage is <= clampedPage
+        return surahs.lastOrNull { it.startPage <= clampedPage } ?: surahs.first()
+    }
+
     fun getAyahsForSurah(surahNumber: Int, page: Int = 2): List<Ayah> {
         return when (surahNumber) {
             1 -> fatihahAyahs
             2 -> if (page == 3) page3Ayahs else initialPage2Ayahs
+            18 -> listOf(
+                Ayah(18, 1, "ٱلْحَمْدُ لِلَّهِ ٱلَّذِىٓ أَنزَلَ عَلَىٰ عَبْدِهِ ٱلْكِتَـٰبَ وَلَمْ يَجْعَل لَّهُۥ عِوَجَا ۜ", 293, 15, "الثناء التام لله الذي أنزل على عبده محمد القرآن ولم يجعل فيه أي ميل عن الحق.", "Praise be to Allah, who has sent down upon His Servant the Book and has not made therein any deviance."),
+                Ayah(18, 2, "قَيِّمًۭا لِّيُنذِرَ بَأْسًۭا شَدِيدًۭا مِّن لَّدُنْهُ وَيُبَشِّرَ ٱلْمُؤْمِنِينَ ٱلَّذِينَ يَعْمَلُونَ ٱلصَّـٰلِحَـٰتِ أَنَّ لَهُمْ أَجْرًا حَسَنًۭا", 293, 15, "جعله مستقيماً معتدلاً لينذر الكافرين عذاباً شديداً ويبشر المؤمنين بالجنة.", "Straight, to give warning of severe punishment from Him and to give good tidings to the believers."),
+                Ayah(18, 3, "مَّـٰكِثِينَ فِيهِ أَبَدًۭا", 293, 15, "ماكثين في ذلك النعيم والجزاء الحسن إلى أبد الآبدين.", "They will remain therein forever."),
+                Ayah(18, 4, "وَيُنذِرَ ٱلَّذِينَ قَالُوا۟ ٱتَّخَذَ ٱللَّهُ وَلَدًۭا", 293, 15, "وينذر المشركين الذين زعموا كذباً أن لله ولداً سبحانه وتعالى.", "And to warn those who say, 'Allah has taken a son.'"),
+                Ayah(18, 5, "مَّا لَهُم بِهِۦ مِنْ عِلْمٍۢ وَلَا لِـَٔابَآئِهِمْ ۚ كَبُرَتْ كَلِمَةًۭ تَخْرُجُ مِنْ أَفْوَٰهِهِمْ ۚ إِن يَقُولُونَ إِلَّا كَذِبًۭا", 293, 15, "ما لهم بذلك من علم ولا لآبائهم، عظمت هذه الكلمة الشنيعة إن يقولون إلا كذباً.", "They have no knowledge of it, nor had their fathers. Grave is the word that comes out of their mouths; they speak not except a lie.")
+            )
+            36 -> listOf(
+                Ayah(36, 1, "يسٓ", 440, 22, "حروف مقطعة لبيان إعجاز القرآن الكريم.", "Ya-Seen."),
+                Ayah(36, 2, "وَٱلْقُرْءَانِ ٱلْحَكِيمِ", 440, 22, "يقسم الله بالقرآن المحكم المشتمل على الحكمة والهداية.", "By the wise Qur'an."),
+                Ayah(36, 3, "إِنَّكَ لَمِنَ ٱلْمُرْسَلِينَ", 440, 22, "إنك يا محمد لمن الرسل المبعوثين بوحي الله إلى خلقه.", "Indeed you, [O Muhammad], are from among the messengers,"),
+                Ayah(36, 4, "عَلَىٰ صِرَٰطٍۢ مُّسْتَقِيمٍۢ", 440, 22, "على طريق مستقيم ودين قويم لا اعوجاج فيه.", "On a straight path."),
+                Ayah(36, 5, "تَنزِيلَ ٱلْعَزِيزِ ٱلرَّحِيمِ", 440, 22, "تنزيل من الله العزيز في انتقامه، الرحيم بعباده المؤمنين.", "A revelation of the Exalted in Might, the Merciful.")
+            )
+            67 -> listOf(
+                Ayah(67, 1, "تَبَـٰرَكَ ٱلَّذِى بِيَدِهِ ٱلْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ", 562, 29, "تعاظم وكثر خير الله الذي بيده ملك الدنيا والآخرة وله القدرة المطلقة.", "Blessed is He in whose hand is dominion, and He is over all things competent -"),
+                Ayah(67, 2, "ٱلَّذِى خَلَقَ ٱلْمَوْتَ وَٱلْحَيَوٰةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًۭا ۚ وَهُوَ ٱلْعَزِيزُ ٱلْغَفُورُ", 562, 29, "الذي أوجد الموت والحياة ليختبركم أيكم أخلص وأصوب عملاً.", "[He] who created death and life to test you [as to] which of you is best in deed - and He is the Exalted in Might, the Forgiving -"),
+                Ayah(67, 3, "ٱلَّذِى خَلَقَ سَبْعَ سَمَـٰوَٰتٍۢ طِبَاقًۭا ۖ مَّا تَرَىٰ فِى خَلْقِ ٱلرَّحْمَـٰنِ مِن تَفَـٰوُتٍۢ ۖ فَٱرْجِعِ ٱلْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍۢ", 562, 29, "خلق سبع سماوات بعضها فوق بعض في غاية الإتقان والإحكام.", "[And] who created seven heavens in layers. You do not see in the creation of the Most Merciful any inconsistency.")
+            )
             112 -> ikhlasAyahs
+            113 -> listOf(
+                Ayah(113, 1, "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ", 604, 30, "قل يا محمد: ألتجئ وأعتصم برب الصبح ونوره.", "Say, 'I seek refuge in the Lord of daybreak,"),
+                Ayah(113, 2, "مِن شَرِّ مَا خَلَقَ", 604, 30, "من شر جميع المخلوقات وأذاها.", "From the evil of that which He created,"),
+                Ayah(113, 3, "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", 604, 30, "ومن شر الليل المظلم إذا دخل واشتدت ظلمته.", "And from the evil of darkness when it settles,"),
+                Ayah(113, 4, "وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ", 604, 30, "ومن شر السواحر اللاتي ينفثن في العقد للأذى.", "And from the evil of the blowers in knots,"),
+                Ayah(113, 5, "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ", 604, 30, "ومن شر الحاسد إذا أظهر حسده وسعى في زوال النعمة.", "And from the evil of an envier when he envies.'")
+            )
+            114 -> listOf(
+                Ayah(114, 1, "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ", 604, 30, "قل: أعتصم برب الناس وخالقهم ومدبر أمورهم.", "Say, 'I seek refuge in the Lord of mankind,"),
+                Ayah(114, 2, "مَلِكِ ٱلنَّاسِ", 604, 30, "ملك الناس الحقيقي المتصرف فيهم بعدله وحكمته.", "The Sovereign of mankind,"),
+                Ayah(114, 3, "إِلَـٰهِ ٱلنَّاسِ", 604, 30, "معبود الناس الحق الذي لا معبود سواه.", "The God of mankind,"),
+                Ayah(114, 4, "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ", 604, 30, "من شر الشيطان الذي يوسوس عند الغفلة ويخنس عند ذكر الله.", "From the evil of the retreating whisperer -"),
+                Ayah(114, 5, "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ", 604, 30, "الذي يلقي الشبهات والشرور في قلوب الناس.", "Who whispers into the breasts of mankind -"),
+                Ayah(114, 6, "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ", 604, 30, "من شياطين الجن والإنس.", "From among the jinn and mankind.'")
+            )
             else -> {
                 val surah = surahs.firstOrNull { it.number == surahNumber } ?: surahs[1]
                 val ayahCount = minOf(surah.numberOfAyahs, 7)
